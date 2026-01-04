@@ -1,0 +1,28 @@
+# Core ML/AI
+torch>=2.0.0
+transformers>=4.35.0
+
+# Vector Storage
+chromadb>=0.4.0
+
+# Code Parsing
+tree-sitter>=0.21.0
+tree-sitter-typescript>=0.21.0
+tree-sitter-javascript>=0.21.0
+tree-sitter-python>=0.21.0
+
+# Graph Analysis
+networkx>=3.0
+
+# CLI
+typer>=0.9.0
+rich>=13.0.0
+
+# Configuration
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+pyyaml>=6.0
+
+# Utilities
+tqdm>=4.65.0
+xxhash>=3.4.0

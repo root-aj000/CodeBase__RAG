@@ -1,0 +1,76 @@
+# Codebase RAG Configuration
+
+# Codebase settings
+codebase:
+  # Path to the codebase to index (can be overridden via CLI)
+  path: ""
+  # File extensions to include
+  extensions:
+    - ".ts"
+    - ".tsx"
+    - ".js"
+    - ".jsx"
+    - ".py"
+  # Directories to exclude
+  exclude_dirs:
+    - "node_modules"
+    - ".git"
+    - ".next"
+    - "dist"
+    - "build"
+    - "coverage"
+    - ".turbo"
+    - ".cache"
+
+# Embedding model settings
+embeddings:
+  # HuggingFace model name
+  model_name: "microsoft/codebert-base"
+  # Directory to store downloaded models
+  model_dir: "./models"
+  # Batch size for embedding generation (lower for less memory)
+  batch_size: 8
+  # Maximum sequence length
+  max_length: 512
+  # Device (cpu or cuda)
+  device: "cpu"
+
+# ChromaDB settings
+storage:
+  # Directory for persistent storage
+  persist_directory: "./chroma_db"
+  # Collection name
+  collection_name: "codebase_chunks"
+  # Distance function (l2, ip, cosine)
+  distance_fn: "cosine"
+
+# Code chunking settings
+chunking:
+  # Maximum chunk size in tokens
+  max_chunk_tokens: 400
+  # Overlap between chunks
+  overlap_tokens: 50
+  # Minimum chunk size (skip very small chunks)
+  min_chunk_tokens: 20
+
+# Search settings
+search:
+  # Default number of results
+  top_k: 10
+  # Minimum similarity score (0-1)
+  min_score: 0.3
+  # Include dependency context
+  include_dependencies: true
+  # Maximum dependency depth
+  max_dependency_depth: 2
+
+# Output settings
+output:
+  # Default format (markdown, json)
+  default_format: "markdown"
+  # Maximum context tokens for LLM output
+  max_context_tokens: 8000
+  # Include file structure
+  include_structure: true
+  # Include dependency graph
+  include_deps_graph: true
